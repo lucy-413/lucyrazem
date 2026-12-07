@@ -61,9 +61,57 @@ function markCurrentNavLink() {
     });
 }
 
+function initBreadcrumbs() {
+    const nav = document.getElementById('siteBreadcrumb');
+    if (!nav) return;
+
+    let list = nav.querySelector('ol.breadcrumb');
+    if (!list) {
+        list = document.createElement('ol');
+        list.className = 'breadcrumb';
+        nav.appendChild(list);
+    }
+
+    const segments = window.location.pathname
+        .replace(/\/index\.html$/i, '')
+        .split('/')
+        .filter(Boolean);
+
+    const items = [{ text: 'Home', href: '/' }];
+    let path = '';
+
+    segments.forEach(segment => {
+        path += '/' + segment;
+        const clean = decodeURIComponent(segment)
+            .replace(/\.(html?|aspx?|php|jsp)$/i, '')
+            .replace(/[-_]+/g, ' ');
+        const label = clean.charAt(0).toUpperCase() + clean.slice(1);
+        items.push({ text: label, href: path + '/' });
+    });
+
+    list.innerHTML = '';
+    items.forEach((item, index) => {
+        const li = document.createElement('li');
+        const isLast = index === items.length - 1;
+
+        if (isLast) {
+            li.textContent = item.text;
+            li.setAttribute('aria-current', 'page');
+        } else {
+            const a = document.createElement('a');
+            a.href = item.href;
+            a.textContent = item.text;
+            li.appendChild(a);
+        }
+
+        list.appendChild(li);
+    });
+}
+
 document.addEventListener("DOMContentLoaded", async () => {
     initAsciiHover();
     initAsciiTouch();
+    initBreadcrumbs();
 
     await Promise.all([
         loadHTML("nav-placeholder", "/nav.html").then(markCurrentNavLink),
@@ -71,24 +119,3 @@ document.addEventListener("DOMContentLoaded", async () => {
         loadHTML("footer-placeholder", "/footer.html")
     ]);
 });
-
-if ($('#siteBreadcrumb ol.breadcrumb')) {
-  var here = location.href.replace(/(\?.*)$/, '').split('/').slice(3);
-
-  var parts = [{
-    "text": 'Home',
-    "link": '/'
-  }];
-
-  for (var j = 0; j < here.length; j++) {
-    var part = here[j];
-    var pageName = part.toLowerCase();
-    pageName = part.charAt(0).toUpperCase() + part.slice(1);
-    var link = '/' + here.slice(0, j + 1).join('/');
-    $('#siteBreadcrumb ol.breadcrumb').append('<li><a href="' + link + '">' + pageName.replace(/\.(htm[l]?|asp[x]?|php|jsp)$/, '') + '</a></li>');
-    parts.push({
-      "text": pageName,
-      "link": link
-    });
-  }
-}

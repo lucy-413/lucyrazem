@@ -85,6 +85,29 @@ a:active {
     color: transparent;
 }
 
+/* Breadcrumbs */
+#siteBreadcrumb {
+    padding: 0.2rem 1.2vw 0.35rem;
+    text-align: left;
+}
+
+.breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45em;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 1rem;
+}
+
+.breadcrumb li + li::before {
+    content: "/";
+    margin-right: 0.45em;
+    opacity: 0.7;
+}
+
 /* Układ kolumn */
 .container {
     display: flex;
@@ -467,6 +490,10 @@ footer .copyright small {
 @media (max-width: 900px) {
     .title {
         padding: 0.5rem 0.5rem 0.2rem;
+    }
+
+    #siteBreadcrumb {
+        padding: 0.2rem 1rem;
     }
 
     .ascii1 {
