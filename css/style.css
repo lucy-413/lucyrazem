@@ -100,6 +100,7 @@ a:active {
     padding: 0;
     list-style: none;
     font-size: 1rem;
+    border: 2px dashed var(--text);
 }
 
 .breadcrumb li + li::before {
