@@ -87,7 +87,6 @@ a:active {
 
 /* Breadcrumbs */
 #siteBreadcrumb {
-    padding: 0.2rem 1.2vw 0.35rem;
     text-align: left;
 }
 
@@ -95,8 +94,6 @@ a:active {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.45em;
-    margin: 0;
     padding: 1em;
     list-style: none;
     font-size: 1rem;
